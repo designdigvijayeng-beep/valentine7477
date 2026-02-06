@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Will You Be My Valentine?</title>
+  <style>
+    :root {
+      --pink: #ff5a8a;
+      --dark: #1b1b1b;
+      --soft: #ffe6ee;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at top, #fff 0%, var(--soft) 60%);
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+      color: var(--dark);
+      overflow: hidden;
+    }
+    .card {
+      background: white;
+      border-radius: 24px;
+      padding: 40px 28px 32px;
+      width: min(92vw, 420px);
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+      position: relative;
+      z-index: 2;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(26px, 5vw, 36px);
+    }
+    p {
+      margin: 0 0 26px;
+      font-size: 16px;
+      opacity: 0.85;
+    }
+    .buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      margin-top: 8px;
+    }
+    button {
+      border: none;
+      padding: 14px 22px;
+      border-radius: 999px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    }
+    #yes {
+      background: linear-gradient(135deg, #ff7aa8, var(--pink));
+      color: white;
+    }
+    #no {
+      background: #f2f2f2;
+      color: #333;
+      position: relative;
+    }
+    button:hover { transform: translateY(-2px) scale(1.02); }
+    .confetti {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .heart {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      background: var(--pink);
+      transform: rotate(45deg);
+      animation: float 5s linear infinite;
+      opacity: .9;
+    }
+    .heart::before, .heart::after {
+      content: '';
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      background: var(--pink);
+      border-radius: 50%;
+    }
+    .heart::before { top: -7px; left: 0; }
+    .heart::after { left: -7px; top: 0; }
+    @keyframes float {
+      from { transform: translateY(100vh) rotate(45deg); }
+      to { transform: translateY(-20vh) rotate(45deg); }
+    }
+    .result {
+      display: none;
+      margin-top: 18px;
+      font-size: 18px;
+    }
+    .result.show { display: block; }
+  </style>
+</head>
+<body>
+  <div class="confetti" id="confetti"></div>
+  <div class="card">
+    <h1>Hey 💖</h1>
+    <p>I was wondering… would you be my Valentine?</p>
+    <div class="buttons">
+      <button id="yes">Yes 🥰</button>
+      <button id="no">No 🙈</button>
+    </div>
+    <div class="result" id="result">You just made my day! 💘</div>
+  </div>
+
+  <script>
+    const yes = document.getElementById('yes');
+    const no = document.getElementById('no');
+    const result = document.getElementById('result');
+    const confetti = document.getElementById('confetti');
+
+    let dodge = 0;
+
+    no.addEventListener('mouseenter', () => {
+      dodge++;
+      const x = Math.random() * 200 - 100;
+      const y = Math.random() * 120 - 60;
+      no.style.transform = `translate(${x}px, ${y}px)`;
+      no.textContent = dodge > 3 ? 'Are you sure? 😅' : 'No 🙈';
+    });
+
+    yes.addEventListener('click', () => {
+      result.classList.add('show');
+      for (let i = 0; i < 40; i++) spawnHeart();
+      yes.textContent = 'Yay! 💕';
+      no.style.display = 'none';
+    });
+
+    function spawnHeart() {
+      const h = document.createElement('div');
+      h.className = 'heart';
+      h.style.left = Math.random() * 100 + 'vw';
+      h.style.animationDuration = 3 + Math.random() * 3 + 's';
+      confetti.appendChild(h);
+      setTimeout(() => h.remove(), 6000);
+    }
+  </script>
+</body>
+</html>
